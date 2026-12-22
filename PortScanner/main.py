@@ -26,11 +26,11 @@ def ask_user():
 
         if lower_ports > upper_ports: # error handling for the upper and lower bound
             print("The lower bound cannot exceed the upper bound.")
-            return # goes back to try
+            return 
 
     except ValueError:
         print("Please enter a valid number between 1 and 65535.")
-        return # goes back to the try block
+        return 
 
     while show_closed != "y" and show_closed != "n":
         show_closed = input("Would you like to show the closed ports? (y/n): ").lower()
@@ -44,7 +44,7 @@ def scan(ip, lower_ports, upper_ports, show_closed):
     print("Scanning for open ports...")
     for port in range(lower_ports, upper_ports + 1):
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM) # only works for ipv4, also sock_stream makes it so it checks w DNS
-        s.settimeout(1) # if it takes too long, it skips
+        s.settimeout(1) 
 
         try:
             s.connect((ip, port))
